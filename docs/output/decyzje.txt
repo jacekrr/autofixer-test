@@ -1,0 +1,22 @@
+--- - Krótki opis decyzji (3–5 zdań): co pokazujesz na ekranie głównym i dlaczego.
+
+Ekran podzielony jest na dwie sekcje: przyciski i kafelek z tym co aplikacja aktualnie pokazuje. To wygodny i przyjęty sposób działania w aplikacjach samochodowych.
+Główny kafelek (Home/Główny) pokazuje wizualnie stan pojazdu. Przekaz informacji odbywa się trzema kanałami na raz aby szybko "na pierwszy rzut oka" docierał do uzytkownika:
+ - ikona
+ - kolor (powszechnie zrozumiałe i intuicyjne uzycie czerwonego, pomarańczowego i zielonego)
+ - krótki napis
+Kafelek Usterki jest kontekstowy i pojawia się tylko gdy główny pokazuje awarię.
+Z innych kafelków jeszcze pogoda może nieść krytyczną informację a wiec także używa kolorów. Pozostałe kafelki są neutralne/informacyjne a więc mają neutralny kolor.
+
+Bezpośrednio z usterek można przejść do produktu ponieważ domyślam się, że ostatecznym biznesowym celem apki jest promowanie i sprzedaż produktów.
+
+Główna komunikacja użytkownika z apką (wejśćie) to gesty, ale klikanie również działa.
+
+
+---- Twój workflow z AI w kilku zdaniach: jakich narzędzi użyłeś(-aś), co sprawdziłeś(-aś) i poprawiłeś(-aś) sam(a).
+
+Zadanie zacząłem od dokładnego ustalenia reguł kodowania i opisu zadania. Wolę poświęcić więcej czasu na sztywne ustalenie jak AI może i powinien pracować niż na samo kodowanie.
+Wcześniej posiadałem zainstalowane odpowiednie biblioteki, SDK i Android Studio co trochę zaoszczędziło czasu.
+Uzywam obecnie Cursora AI jako nakładki na VS Code i działam z nim w trybie agenta w IDE (nie w trybie czatu). W komercyjnym projekcie chciałbym mieć osobnego agenta, z osobnymi zasadami
+tylko do review kodu.
+Do ręcznej edycji kodu używam IDE VS Code, a do testowania emulator z Android Studio. Korzystam z klienta GitHub Desktop dla Windows.
