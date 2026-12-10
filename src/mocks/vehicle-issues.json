@@ -1,0 +1,72 @@
+[
+  {
+    "id": "cisnienie-opon",
+    "severity": "attention",
+    "title": "Ciśnienie opon",
+    "description": "Ciśnienie w oponach jest zbyt niskie, sprawdź koła przed dalszą trasą.",
+    "relatedProductId": "opony"
+  },
+  {
+    "id": "klocki-hamulcowe",
+    "severity": "attention",
+    "title": "Klocki hamulcowe",
+    "description": "Klocki hamulcowe są zużyte i hamowanie może być słabsze.",
+    "relatedProductId": "klocki"
+  },
+  {
+    "id": "plyn-spryskiwaczy",
+    "severity": "attention",
+    "title": "Płyn do spryskiwaczy",
+    "description": "Zbiornik płynu do spryskiwaczy jest prawie pusty.",
+    "relatedProductId": "plyn"
+  },
+  {
+    "id": "wycieraczki",
+    "severity": "attention",
+    "title": "Wycieraczki",
+    "description": "Pióra wycieraczek zostawiają smugi i w deszczu widoczność będzie gorsza.",
+    "relatedProductId": "wycieraczki"
+  },
+  {
+    "id": "filtr-kabinowy",
+    "severity": "attention",
+    "title": "Filtr kabinowy",
+    "description": "Filtr kabinowy jest zużyty i nawiew może być słabszy.",
+    "relatedProductId": "filtr"
+  },
+  {
+    "id": "temperatura-silnika",
+    "severity": "critical",
+    "title": "Temperatura silnika",
+    "description": "Silnik jest przegrzany, zatrzymaj się i wyłącz napęd.",
+    "relatedProductId": "plyn-chlodniczy"
+  },
+  {
+    "id": "akumulator",
+    "severity": "critical",
+    "title": "Akumulator",
+    "description": "Napięcie akumulatora jest zbyt niskie i auto może nie zapalić.",
+    "relatedProductId": "akumulator"
+  },
+  {
+    "id": "cisnienie-oleju",
+    "severity": "critical",
+    "title": "Ciśnienie oleju",
+    "description": "Ciśnienie oleju jest krytyczne, nie kontynuuj jazdy.",
+    "relatedProductId": "olej"
+  },
+  {
+    "id": "uklad-hamulcowy",
+    "severity": "critical",
+    "title": "Układ hamulcowy",
+    "description": "Układ hamulcowy zgłasza awarię, zatrzymaj się.",
+    "relatedProductId": "klocki"
+  },
+  {
+    "id": "kontrolka-silnika",
+    "severity": "critical",
+    "title": "Silnik",
+    "description": "Sterownik silnika zgłasza awarię i jazda jest niebezpieczna.",
+    "relatedProductId": null
+  }
+]

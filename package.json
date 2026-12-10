@@ -1,0 +1,32 @@
+{
+  "name": "autofixer",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "dependencies": {
+    "expo": "~59.0.0",
+    "expo-haptics": "~59.0.0",
+    "expo-screen-orientation": "~59.0.0",
+    "expo-status-bar": "~59.0.0",
+    "react": "19.3.0",
+    "react-native": "0.89.0",
+    "react-native-gesture-handler": "~3.5.0",
+    "react-native-reanimated": "4.8.0",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-svg": "15.16.1",
+    "react-native-worklets": "0.14.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "~19.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "test": "tsx --test src/domain/*.test.ts src/format/*.test.ts"
+  },
+  "private": true
+}

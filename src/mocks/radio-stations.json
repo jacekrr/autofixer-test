@@ -1,0 +1,27 @@
+[
+  {
+    "id": "trasa-fm",
+    "name": "Trasa FM",
+    "programs": ["Poranny przejazd", "Wiadomości z trasy", "Muzyka na szosę"]
+  },
+  {
+    "id": "nocna-fala",
+    "name": "Nocna Fala",
+    "programs": ["Cisza nocna", "Wywiady z drogi", "Ballady"]
+  },
+  {
+    "id": "miasto-88",
+    "name": "Miasto 88",
+    "programs": ["Serwis miejski", "Godziny szczytu", "Lista przebojów"]
+  },
+  {
+    "id": "auto-klasyka",
+    "name": "Auto Klasyka",
+    "programs": ["Warsztatowe opowieści", "Złote lata", "Rytm silnika"]
+  },
+  {
+    "id": "pogoda-i-droga",
+    "name": "Pogoda i Droga",
+    "programs": ["Prognoza dla kierowców", "Komunikaty", "Spokojna jazda"]
+  }
+]

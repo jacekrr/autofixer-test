@@ -1,0 +1,8 @@
+- przygotowanie do zadania, założenie repozytorium, instalacja odp. narzedzi - 20 min.
+- plik rules - 15 min
+- plik z opisem zadania - 20 min
+- przygotowanie pierwszego prompta - 5 min
+- implementacja - 15 min 
+- testy i poprawki - 30 min
+- nagranie działania z emulatora - 5 min
+- przygotowanie zadania do wysyłki (opisy itp.) - 15 min

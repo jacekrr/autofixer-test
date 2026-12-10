@@ -1,0 +1,2 @@
+1. Aplikacja reaguje na zmiany orientacji ekranu, ale jest przede wszystkim dostosowana do orientacji pionowej (portrait). W poziomej część informacji jest źle spozycjonowna. Zabrakło czasu na te poprawki.
+2. Brakuje obsługi zdjęć (np. produktów), są tylko proste ikonki a także produkty to sama kategoria, bez szczegółowego katalogu.

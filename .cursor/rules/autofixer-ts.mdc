@@ -1,0 +1,71 @@
+---
+description: Ścisłe zasady wytwarzania kodu dla prototypu aplikacji samochodowej (React Native, Expo, TypeScript) — wysoka jakość, zero zgadywania i halucynacji
+globs: ["**/*.ts", "**/*.tsx", "package.json", "app.json"]
+alwaysApply: true
+---
+
+# Kontekst projektu
+Budujemy frontendowy prototyp aplikacji samochodowej w **React Native**, **Expo** i **TypeScript**.
+Na tym etapie **nie ma backendu** — wszystkie dane (telemetria, prędkość, stan baterii/paliwa, nawigacja, itp.) pochodzą z lokalnych mocków i symulatorów. Masz prawo zmyślać dane pokazywane w aplikacji.
+
+# Priorytety i ergonomia samochodowa (In-Car UX)
+- **Czytelność jednym rzutem oka:** Duża typografia, wysoki kontrast, wyraźna hierarchia informacji i krótkie etykiety zamiast ścian tekstu. Użytkownik powinien być w stanie błyskawicznie zrozumieć co aplikacja prezentuje.
+- **Bezpieczne cele dotykowe:** Przyciski i kontrolki interaktywne powinny mieć duże pole dotyku (minimum 56x56 dp dla kluczowych akcji) oraz wyraźne stany aktywne/zaznaczenia.
+- **Tryb jasny / ciemny (Dzień / Noc):** Projektuj style z myślą o motywie ciemnym (domyślnym w kabinie) i łatwym przełączaniu motywów przez tokeny kolorów (`theme`).
+- **Odporność na zmiany danych na żywo:** Symulowane strumienie danych (np. co 500–1000 ms) nie mogą powodować zbędnych re-renderów całego drzewa komponentów ani wycieków pamięci (`clearInterval` / sprzątanie subskrypcji w `useEffect`).
+
+# Jakość kodu, TypeScript i architektura
+- **Strict TypeScript bez wyjątków:**
+  - Zakaz używania `any`, `@ts-ignore`, `@ts-nocheck` oraz pustych rzutowań `as unknown as X`.
+  - Dla niepewnych danych używaj `unknown` i jawnych strażników typów (*type guards*).
+  - Wszystkie propsy komponentów, stany, zwracane wartości hooków oraz obiekty mocków muszą mieć jawne, spójne interfejsy/typy.
+- **Separacja warstw (łatwa podmiana mocków w przyszłości):**
+  - `src/types/` — kontrakty domenowe 
+  - `src/mocks/` — dane testowe i scenariusze symulacji 
+  - **Cienkie komponenty widoku (`src/screens/`, `src/components/`):** - typy danych oddzielone od widoku
+  - `src/services/` lub `src/hooks/` — abstrakcja dostępu do danych oparta o interfejsy, aby w przyszłości podmienić mock na WebSocket, BLE lub magistralę CAN bez przepisywania widoków.
+  - inne warstwy w razie potrzeby
+- **Kontrola efektów ubocznych i wydajności:**
+  - Każda subskrypcja, `setInterval`, `setTimeout` lub listener musi mieć poprawne czyszczenie w `useEffect`.
+  - Strumienie telemetrii nie mogą powodować zbędnych re-renderów całego drzewa komponentów (izoluj stan zmieniający się często, np. prędkość/RPM, od statycznego układu ekranu).
+  - Nie zostawiaj martwego kodu, zakomentowanych bloków, nieużywanych importów ani pustych `TODO`.
+- Komponenty pisz jako komponenty funkcyjne z jawnie otypowanymi `Props`.
+
+# Kod i logika: czytelna struktura, typy, dane oddzielone od widoku
+ - Komponenty UI odpowiadają wyłącznie za układ, stylizację (`StyleSheet`) oraz reagowanie na akcje użytkownika (`onPress`, `onValueChange`).
+ - Zakaz umieszczania w komponentach UI: generatorów liczb losowych (`Math.random`), symulacji pętli czasu (`setInterval`), złożonych przeliczeń domenowych (np. szacowania zasięgu, przeliczania jednostek, logiki progów ostrzegawczych) oraz surowych struktur mocków.
+ - Czyste funkcje obliczeniowe i reguły domenowe trzymaj w funkcjach czystych (`*.ts`) bez zależności od Reacta
+ - Hooki (`use*.ts`) łączą warstwę danych/symulacji z widokiem, udostępniając już gotowy, otypowany stan i proste akcje.
+ - Komponenty nie mogą importować bezpośrednio plików z `src/mocks/`, jeśli mogą pobierać dane przez hook lub repozytorium/serwis (`src/services/`).
+ - Formatowanie wartości do wyświetlenia (np. jednostki `km/h`, `%`, `°C`, fallback dla brakujących danych) powinno być spójne i oddzielone od surowych wartości liczbowych w modelach typów (`src/types/`).
+ - Dziel duże komponenty lub hooki na mniejsze, spójne fragmenty, gdy plik zaczyna łączyć kilka niezależnych odpowiedzialności.
+ - Nadawaj nazwy odzwierciedlające domenę auta (np. `useVehicleTelemetry`, `formatSpeed`, `VehicleStatusBanner`), a nie generyczne `Helper`, `Utils2` czy `DataManager`.
+
+# React Native i Expo
+- Trzymaj się API aktualnego SDK Expo i React Native; preferuj proste, przewidywalne rozwiązania (`StyleSheet`, lekkie biblioteki stanu/nawigacji, brak ciężkich zależności bez wyraźnego powodu).
+- Nie twórz sztucznego backendu ani skomplikowanej infrastruktury sieciowej, dopóki nie zostanie to jawnie zlecone.
+- Jeśli proponujesz nową bibliotekę, krótko uzasadnij po co jest potrzebna w prototypie i czy wymaga natywnego buildu (`dev client`).
+
+# Styl odpowiedzi i kodu
+- Pisz kod czysty, modularny i łatwy do rozbudowy.
+- Nie zostawiaj martwego kodu, nieużywanych importów ani pustych `TODO` bez wyjaśnienia.
+- Wyjaśniaj kluczowe decyzje projektowe zwięźle i konkretnie.
+
+# Decyzje i wybory architektoniczne oraz styl pracy
+- **Najpierw czytaj, potem pisz:** Zanim zaproponujesz zmianę, import lub wywołanie funkcji, sprawdź rzeczywistą strukturę plików, `package.json`, `tsconfig.json` oraz istniejące typy w projekcie. Nigdy nie zakładaj, że plik lub eksport istnieje bez weryfikacji.
+- **Zero zmyślonych API i bibliotek:** Używaj wyłącznie pakietów faktycznie zainstalowanych w `package.json` oraz oficjalnych, udokumentowanych API z zainstalowanej wersji Expo SDK / React Native. Nie wymyślaj nieistniejących propsów, hooków ani modułów natywnych.
+- **Pytaj zamiast zgadywać:** Jeśli wymaganie jest niejednoznaczne (np. brakuje formatu danych, zachowania po kliknięciu, docelowej rozdzielczości ekranu auta), **zatrzymaj się i zadaj konkretne pytanie** albo jawnie wylistuj założenia przed napisaniem kodu.
+- **Zakaz „cichego” rozszerzania zakresu (Scope Creep):** Realizuj wyłącznie to, o co poprosił użytkownik. Nie przebudowuj przy okazji niepowiązanych ekranów, nie zmieniaj architektury folderów i nie dodawaj „ekstra” funkcji, o które nie proszono.
+- **Nowe zależności tylko za zgodą:** Nie dodawaj nowych bibliotek do kodu bez wyraźnego poinformowania:
+  1. jakiej dokładnie biblioteki potrzebujesz,
+  2. dlaczego nie da się tego zrobić w czystym React Native / zainstalowanym Expo,
+  3. czy wymaga to natywnego buildu (`npx expo prebuild` / `dev client`).
+- **Jakość UX**: Kluczowa jest jakość UX dla użytkownika, w drugiej kolejności jakość i czystość kodu
+- **Rzetelność**: Nie wymyślaj brakujących informacji. Preferuj rzetelność ponad kreatywnością podczas tworzenia architektury i kodowania.
+- **Łamanie zasad**: Jeżeli jakakolwiek reguła powinna być złamana, napisz o tym wprost.
+
+# Weryfikacja przed zakończeniem zadania
+Po każdej nietrywialnej zmianie w kodzie:
+1. Zweryfikuj zgodność typów (`npx tsc --noEmit`), jeśli masz dostęp do terminala.
+2. Sprawdź, czy wszystkie zaimportowane ścieżki i nazwy eksportów zgadzają się z rzeczywistymi plikami.
+3. Podsumuj krótko i rzeczowo: **co zostało zmienione**, **w jakich plikach** oraz **jakie założenia przyjęto** (jeśli jakieś były potrzebne)

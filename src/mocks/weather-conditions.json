@@ -1,0 +1,58 @@
+[
+  {
+    "id": "slonce",
+    "label": "Słońce",
+    "icon": "sun",
+    "safety": "safe",
+    "hazardNote": null
+  },
+  {
+    "id": "zachmurzenie",
+    "label": "Zachmurzenie",
+    "icon": "cloud",
+    "safety": "safe",
+    "hazardNote": null
+  },
+  {
+    "id": "deszcz",
+    "label": "Deszcz",
+    "icon": "rain",
+    "safety": "caution",
+    "hazardNote": "Śliska nawierzchnia"
+  },
+  {
+    "id": "mgla",
+    "label": "Mgła",
+    "icon": "fog",
+    "safety": "caution",
+    "hazardNote": "Ograniczona widoczność"
+  },
+  {
+    "id": "wiatr",
+    "label": "Silny wiatr",
+    "icon": "wind",
+    "safety": "caution",
+    "hazardNote": "Boczne podmuchy na otwartej drodze"
+  },
+  {
+    "id": "burza",
+    "label": "Burza",
+    "icon": "storm",
+    "safety": "danger",
+    "hazardNote": "Burza. Rozważ postój."
+  },
+  {
+    "id": "snieg",
+    "label": "Śnieg",
+    "icon": "snow",
+    "safety": "danger",
+    "hazardNote": "Opady śniegu. Wydłużona droga hamowania."
+  },
+  {
+    "id": "oblodzenie",
+    "label": "Oblodzenie",
+    "icon": "ice",
+    "safety": "danger",
+    "hazardNote": "Możliwe oblodzenie jezdni."
+  }
+]

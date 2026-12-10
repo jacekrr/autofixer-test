@@ -1,0 +1,42 @@
+[
+  {
+    "id": "klocki",
+    "name": "Klocki hamulcowe",
+    "iconFile": "assets/icons/maki/car-repair.svg"
+  },
+  {
+    "id": "olej",
+    "name": "Olej silnikowy",
+    "iconFile": "assets/icons/maki/hardware.svg"
+  },
+  {
+    "id": "plyn",
+    "name": "Płyn do spryskiwaczy",
+    "iconFile": "assets/icons/maki/drinking-water.svg"
+  },
+  {
+    "id": "akumulator",
+    "name": "Akumulator",
+    "iconFile": "assets/icons/maki/charging-station.svg"
+  },
+  {
+    "id": "opony",
+    "name": "Opony letnie",
+    "iconFile": "assets/icons/maki/car.svg"
+  },
+  {
+    "id": "plyn-chlodniczy",
+    "name": "Płyn chłodniczy",
+    "iconFile": "assets/icons/linea/weather/drop.svg"
+  },
+  {
+    "id": "wycieraczki",
+    "name": "Pióra wycieraczek",
+    "iconFile": "assets/icons/linea/weather/rain.svg"
+  },
+  {
+    "id": "filtr",
+    "name": "Filtr kabinowy",
+    "iconFile": "assets/icons/linea/weather/wind.svg"
+  }
+]
