@@ -5,4 +5,4 @@
 - implementacja - 15 min 
 - testy i poprawki - 30 min
 - nagranie działania z emulatora - 5 min
-- przygotowanie zadania do wysyłki (opisy itp.) - 15 min
+- przygotowanie zadania do wysyłki (opisy itp.) - 20 min
